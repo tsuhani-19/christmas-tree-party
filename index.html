@@ -10,14 +10,14 @@
 <meta property="og:image" content="https://christmas-tree-party.vercel.app/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c2f24">
+<meta name="theme-color" content="#070b1f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 4,28 28,28' fill='%231f7a48'/%3E%3Ccircle cx='16' cy='4' r='3' fill='%23f2c14e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b2a21;--panel:rgba(255,255,255,.04);--ink:#f7f2e7;--soft:#a9c2b6;--red:#c8303f;--gold:#e9c46a;--line:rgba(255,255,255,.1);--paper:#fffaf0;--pink:#3a1e14;--field:rgba(0,0,0,.22)}
+:root{color-scheme:dark;--bg:#070b1f;--panel:rgba(255,255,255,.05);--ink:#f7f2e7;--soft:#a9c2b6;--red:#c8303f;--gold:#e9c46a;--line:rgba(255,255,255,.1);--paper:#fffaf0;--pink:#3a1e14;--field:rgba(0,0,0,.22)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#14402f,transparent 70%),var(--bg);min-height:100vh;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,rgba(120,80,255,.25),transparent 70%),radial-gradient(900px 500px at 90% 0%,rgba(40,200,170,.18),transparent 70%),var(--bg);min-height:100vh;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -32,7 +32,13 @@ button{cursor:pointer}
 <style>
 .top{padding-top:32px;padding-bottom:10px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
 .top h1{font-size:clamp(30px,5vw,46px)}
-.top h1 span{color:var(--gold)}
+.top h1 span{background:linear-gradient(90deg,#ffd77a,#ff8fb1,#9ad8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cd{display:flex;gap:8px;align-items:center}
+#cd .u{min-width:58px;text-align:center;padding:8px 6px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+#cd b{display:block;font:600 24px/1 Fraunces,serif;color:#ffd77a;font-variant-numeric:tabular-nums}
+#cd small{font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+#cdL{font-size:13px;color:var(--soft);font-weight:700;margin-right:4px}
+#fw{position:fixed;inset:0;pointer-events:none;z-index:50}
 .top p{margin:4px 0 0;color:var(--soft);max-width:60ch}
 #newTree{background:var(--panel);border:1px solid var(--line);border-radius:999px;min-height:42px;padding:8px 18px;font-weight:700}#newTree:hover{border-color:var(--gold)}
 .v-maker #newTree{display:none}
@@ -42,8 +48,10 @@ button{cursor:pointer}
     <h1>Decorate the tree <span>together</span></h1>
     <p id="sub">Write an invite, send the link, and everyone hangs an ornament with a wish.</p>
   </div>
+  <div id="cd" aria-live="off"><span id="cdL">New Year in</span><span class="u"><b id="cdD">0</b><small>days</small></span><span class="u"><b id="cdH">0</b><small>hrs</small></span><span class="u"><b id="cdM">0</b><small>min</small></span><span class="u"><b id="cdS">0</b><small>sec</small></span></div>
   <button id="newTree" type="button">Start a new tree</button>
 </header>
+<canvas id="fw" aria-hidden="true"></canvas>
 
 <style>
 main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);padding-top:14px;padding-bottom:30px;align-items:start}
@@ -220,21 +228,32 @@ legend{font-weight:700;margin-bottom:8px;font-size:14px;color:var(--soft)}
 #people{padding-bottom:28px}
 @media(max-width:600px){.top{align-items:start}#note{margin-bottom:14px}}
 #people{padding-top:10px}
-#people h2{font-size:clamp(26px,4vw,34px);margin-bottom:4px}
-#people .sub{color:var(--soft);margin:0 0 18px}
-#chips{columns:240px;column-gap:16px}
-.wish{break-inside:avoid;margin:0 0 16px;background:var(--paper);color:var(--pink);border-radius:14px;padding:14px 16px 12px;box-shadow:0 8px 22px rgba(0,0,0,.28);border-top:4px solid var(--c,var(--red))}
-.wish:nth-child(3n+1){transform:rotate(-.6deg)}.wish:nth-child(3n+2){transform:rotate(.5deg)}
-.wish q{display:block;font-family:Caveat,cursive;font-size:24px;line-height:1.2;overflow-wrap:anywhere}
-.wish q.none{font-size:19px;opacity:.6}
-.wish span{display:block;margin-top:8px;text-align:right;font-weight:700;font-size:14px;color:#7a4a33}
+#people h2{font-size:clamp(28px,4.5vw,40px);text-align:center}
+#people .sub{color:var(--soft);margin:6px 0 18px;text-align:center}
+#chips{position:relative;height:clamp(420px,60vh,620px);border-radius:26px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,#3a1d4d 0%,#120f33 45%,#050818 100%)}
+#chips::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#fff,transparent),radial-gradient(1.4px 1.4px at 200px 160px,#fff,transparent),radial-gradient(1px 1px at 300px 40px,#fff,transparent);background-size:340px 220px;opacity:.6}
+#chips::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#0a0618)}
+.lan{position:absolute;bottom:-90px;width:64px;border:0;background:none;padding:0;color:#3b1a05;animation:rise var(--d,22s) linear var(--dl,0s) infinite;cursor:pointer;z-index:1}
+.lan .body{display:block;height:78px;border-radius:18px 18px 26px 26px;background:radial-gradient(circle at 50% 70%,#fff3c4,#ffb347 45%,var(--c,#ff6b3d) 100%);box-shadow:0 0 28px 8px rgba(255,170,70,.55),0 0 70px 18px rgba(255,120,50,.25);animation:flick 2.4s ease-in-out infinite alternate;display:grid;place-items:center;padding:6px;font:700 11px/1.1 Nunito,sans-serif;text-align:center;overflow:hidden;overflow-wrap:anywhere}
+.lan .body::after{content:"";position:absolute;left:50%;bottom:-6px;width:14px;height:8px;transform:translateX(-50%);border-radius:0 0 6px 6px;background:#7a3b12}
+.lan:hover .body,.lan:focus-visible .body{box-shadow:0 0 36px 14px rgba(255,210,120,.8),0 0 90px 30px rgba(255,140,60,.35)}
+@keyframes rise{0%{transform:translate(0,0) rotate(-3deg);opacity:0}8%{opacity:1}50%{transform:translate(var(--sw,20px),calc(-1 * var(--h,600px) / 2)) rotate(3deg)}92%{opacity:1}100%{transform:translate(0,calc(-1 * var(--h,600px) - 120px)) rotate(-3deg);opacity:0}}
+@keyframes flick{to{filter:brightness(1.15)}}
+@media (prefers-reduced-motion:reduce){.lan{animation:none;bottom:auto;top:var(--top,40%)}}
+#wishModal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(3,5,18,.7);backdrop-filter:blur(8px);animation:fade .3s}
+#wishModal[hidden]{display:none}
+#wishModal .card2{max-width:440px;width:100%;text-align:center;padding:34px 26px 26px;border-radius:28px;background:radial-gradient(circle at 50% 0%,#fff6d6,#ffd08a 60%,#ff9a5a);color:#3b1a05;box-shadow:0 0 80px 20px rgba(255,170,80,.45);animation:zoom .45s cubic-bezier(.2,1.4,.4,1)}
+#wishModal q{display:block;font:700 clamp(30px,6vw,40px)/1.15 Caveat,cursive}
+#wishModal p{margin:14px 0 20px;font-weight:800}
+@keyframes fade{from{opacity:0}}@keyframes zoom{from{transform:scale(.6) translateY(40px);opacity:0}}
 footer{border-top:1px solid var(--line);padding-top:18px;padding-bottom:26px;color:var(--soft);font-size:14px;text-align:center}
 </style>
 <section class="wrap" id="people" hidden>
   <h2>The wish wall</h2>
-  <p class="sub">Every wish hung on this tree.</p>
+  <p class="sub">Every wish becomes a lantern in the sky. Tap one to read it.</p>
   <div id="chips"></div>
 </section>
+<div id="wishModal" hidden role="dialog" aria-modal="true" aria-label="Wish"><div class="card2"><q id="wmQ"></q><p id="wmN"></p><button class="btn red" id="wmX" type="button">Let it float</button></div></div>
 <footer class="wrap">Merry Christmas and a happy 2027</footer>
 
 <script>
@@ -315,8 +334,29 @@ const tally=()=>{
   const n=orns.size;
   $('tally').textContent=n?`${n} ornament${n>1?'s':''} from ${by.size} ${by.size>1?'people':'person'}`:'No ornaments yet. Be the first!';
   $('people').hidden=!n;
-  $('chips').innerHTML=[...orns.values()].map(({o})=>o).sort((a,b)=>(b.t||0)-(a.t||0)).map(o=>`<figure class="wish" style="--c:${COLORS[o.c]}">${o.w?`<q>${esc(o.w)}</q>`:'<q class="none">Hung an ornament</q>'}<span>— ${esc(o.n)}</span></figure>`).join('');
+  const list=[...orns.values()].map(({o})=>o).sort((a,b)=>(b.t||0)-(a.t||0));WL=list;
+  const H=$('chips').clientHeight||560,nL=list.length;
+  $('chips').innerHTML=list.map((o,i)=>{const r=((i*7919)%997)/997;const left=6+((i*37)%86);const d=16+r*12;return `<button type="button" class="lan" data-i="${i}" aria-label="Wish from ${esc(o.n)}" style="left:${left}%;--c:${COLORS[o.c]};--d:${d.toFixed(1)}s;--dl:-${(i/Math.max(nL,1)*d).toFixed(1)}s;--sw:${Math.round((r-.5)*60)}px;--h:${H}px;--top:${10+((i*23)%70)}%"><span class="body">${esc(o.n)}</span></button>`}).join('');
 };
+
+/* ---------- wish lanterns ---------- */
+let WL=[];
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.lan');if(!b)return;const o=WL[+b.dataset.i];if(!o)return;$('wmQ').textContent=o.w?`“${o.w}”`:'Hung an ornament with love';$('wmN').textContent='— '+o.n;$('wishModal').hidden=false;$('wmX').focus();burst(innerWidth/2,innerHeight/2.5)});
+const closeWM=()=>{$('wishModal').hidden=true};
+$('wmX').addEventListener('click',closeWM);$('wishModal').addEventListener('click',e=>{if(e.target.id==='wishModal')closeWM()});addEventListener('keydown',e=>{if(e.key==='Escape')closeWM()});
+
+/* ---------- fireworks + countdown ---------- */
+const fw=$('fw'),fx=fw.getContext('2d');let parts=[],fwOn=false;
+const fwSize=()=>{fw.width=innerWidth;fw.height=innerHeight};fwSize();addEventListener('resize',fwSize);
+const burst=(x,y)=>{if(reduce)return;const hue=Math.random()*360;for(let i=0;i<70;i++){const a=Math.random()*7,v=1+Math.random()*4.5;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:60+Math.random()*30,h:hue+Math.random()*40})}if(!fwOn){fwOn=true;requestAnimationFrame(fwTick)}};
+const fwTick=()=>{fx.clearRect(0,0,fw.width,fw.height);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l--;fx.fillStyle=`hsla(${p.h},100%,65%,${Math.max(p.l/80,0)})`;fx.beginPath();fx.arc(p.x,p.y,2.2,0,7);fx.fill()}parts=parts.filter(p=>p.l>0);if(parts.length)requestAnimationFrame(fwTick);else{fwOn=false;fx.clearRect(0,0,fw.width,fw.height)}};
+let celebrated=false;
+const cdTick=()=>{const now=new Date(),ny=new Date(now.getFullYear()+1,0,1);let ms=ny-now;const fresh=now.getMonth()===0&&now.getDate()===1;
+ if(fresh){$('cdL').textContent='Happy New Year '+now.getFullYear()+'!';['cdD','cdH','cdM','cdS'].forEach(i=>$(i).parentNode.hidden=true);if(!celebrated){celebrated=true;let k=0;const show=setInterval(()=>{burst(Math.random()*innerWidth,innerHeight*(.15+Math.random()*.35));if(++k>14)clearInterval(show)},450)}return}
+ const d=Math.floor(ms/864e5);ms%=864e5;const h=Math.floor(ms/36e5);ms%=36e5;const m=Math.floor(ms/6e4);const sec=Math.floor(ms%6e4/1e3);
+ $('cdD').textContent=d;$('cdH').textContent=String(h).padStart(2,'0');$('cdM').textContent=String(m).padStart(2,'0');$('cdS').textContent=String(sec).padStart(2,'0');
+ if(d===0&&h===0&&m===0&&sec<=10&&!reduce)burst(Math.random()*innerWidth,innerHeight*.3)};
+cdTick();setInterval(cdTick,1000);
 
 /* ---------- snow ---------- */
 const cv=$('snow'),cx=cv.getContext('2d');let flakes=[],W=0,H=0;
@@ -424,6 +464,7 @@ $('tree').addEventListener('click',e=>{
   const o={k:sel.k,c:sel.c,x:Math.round(p.x),y:Math.round(p.y),n:n.slice(0,30),w:$('vwish').value.trim().slice(0,80),t:Date.now()};
   T.o.push(o);put(okey(o),o);saveLocal();syncUrl();tally();$('vwish').value='';
   if(!mine){ls.set('hung:'+T.i,'1');$('giftbox').hidden=false}
+  burst(e.clientX,e.clientY);
   tip(mine?'Hung! Share the latest link so everyone sees it.':'Hung! Now send your link back.',[['Undo',()=>{T.o=T.o.filter(x=>x!==o);drop(okey(o));saveLocal();syncUrl();tally();tip('Removed.')}]]);
 });
 $('tree').addEventListener('pointermove',e=>{
